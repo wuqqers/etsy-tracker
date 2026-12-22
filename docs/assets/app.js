@@ -53,11 +53,15 @@
     return '<button class="icon-btn" id="theme-toggle" type="button">' + ICON_SUN + ICON_MOON + '</button>';
   }
 
-  function topbarHtml(settings) {
+  function topbarHtml(settings, store) {
     var title = esc((settings && settings.siteTitle) || 'Etsy Tracker');
+    var storeTag = store ? '<span class="topbar__store">' + esc(storeName(store)) + '</span>' : '';
     return '<header class="topbar"><div class="container topbar__inner">' +
+      '<div class="brand">' +
+      '<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
       '<span class="wordmark">' + title + '</span>' +
-      '<div class="topbar__actions">' + iconButton() + '</div>' +
+      '</div>' +
+      '<div class="topbar__actions">' + storeTag + iconButton() + '</div>' +
       '</div></header>';
   }
 
@@ -88,13 +92,10 @@
       '</dl>';
   }
 
-  function lampHtml(d, pace) {
-    var radius = 118;
-    var circumference = 2 * Math.PI * radius;
-    var offset = circumference * (1 - d.percentExact / 100);
+  function tagHtml(d, pace) {
     var paceText;
     if (d.isComplete) {
-      paceText = 'Yeni paket başlayınca bu sayaç yeniden doğar.';
+      paceText = 'Yeni paket başlayınca bu etiket yeniden asılır.';
     } else if (pace && pace.etaKey) {
       paceText = 'Son haftanın temposuyla günde ' + C.formatNumber(pace.dailyRate) + ' ürün, ' + pace.daysLeft + ' gün kaldı.';
     } else if (pace && pace.windowTotal === 0) {
@@ -103,19 +104,34 @@
       paceText = 'Tempo için ilk yüklemeler bekleniyor.';
     }
     return '<div class="hero__visual">' +
-      '<div class="lamp">' +
-      '<div class="lamp__bloom" aria-hidden="true"></div>' +
-      '<svg class="lamp__ring" viewBox="0 0 260 260" role="img" aria-label="Paketin yüzde ' + d.percent + '\'i tamamlandı">' +
-      '<circle class="lamp__track" cx="130" cy="130" r="' + radius + '"/>' +
-      '<circle class="lamp__arc" cx="130" cy="130" r="' + radius + '" stroke-dasharray="' + circumference.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
-      '</svg>' +
-      '<div class="lamp__readout">' +
-      '<span class="lamp__fraction"><span class="lamp__count">' + esc(C.formatNumber(d.uploaded)) + '</span><span class="lamp__of">/<span class="lamp__target">' + esc(C.formatNumber(d.target)) + '</span></span></span>' +
-      '<span class="lamp__caption">ürün yüklendi</span>' +
-      '<span class="lamp__percent">yüzde ' + d.percent + '</span>' +
+      '<aside class="tag' + (d.isComplete ? ' tag--done' : '') + '" aria-label="Paket ilerlemesi">' +
+      '<span class="tag__eye" aria-hidden="true"></span>' +
+      '<p class="tag__label">paket ilerlemesi</p>' +
+      '<p class="tag__fraction" role="img" aria-label="Paketin yüzde ' + d.percent + '\'i tamamlandı">' +
+      '<span class="tag__count">' + esc(C.formatNumber(d.uploaded)) + '</span>' +
+      '<span class="tag__of">/<span class="tag__target">' + esc(C.formatNumber(d.target)) + '</span></span>' +
+      '</p>' +
+      '<div class="tag__meta"><span class="tag__caption">ürün yüklendi</span><span class="tag__percent">yüzde ' + d.percent + '</span></div>' +
+      '<p class="tag__pace">' + esc(paceText) + '</p>' +
+      '</aside>' +
+      '</div>';
+  }
+
+  function tapeHtml(d) {
+    var pct = Math.max(0, Math.min(100, d.percentExact));
+    var markerPct = Math.min(97, Math.max(3, pct));
+    var align = pct < 8 ? ' tape__marker--start' : (pct > 92 ? ' tape__marker--end' : '');
+    var steps = d.target >= 8
+      ? [0, Math.round(d.target * 0.25), Math.round(d.target * 0.5), Math.round(d.target * 0.75), d.target]
+      : [0, d.target];
+    var scale = steps.map(function (n) { return '<span>' + esc(C.formatNumber(n)) + '</span>'; }).join('');
+    return '<div class="tape" role="img" aria-label="' + esc(C.formatNumber(d.target) + ' üründen ' + C.formatNumber(d.uploaded) + ' ürün yüklendi') + '">' +
+      '<span class="tape__marker' + align + '" style="left: ' + markerPct.toFixed(2) + '%"><span class="tape__marker-label">' + esc(C.formatNumber(d.uploaded)) + '. ürün</span></span>' +
+      '<div class="tape__track">' +
+      '<span class="tape__fill" style="--fill: ' + (pct / 100).toFixed(4) + '"></span>' +
+      '<span class="tape__ticks" aria-hidden="true"></span>' +
       '</div>' +
-      '</div>' +
-      '<p class="lamp__pace">' + esc(paceText) + '</p>' +
+      '<div class="tape__scale" aria-hidden="true">' + scale + '</div>' +
       '</div>';
   }
 
@@ -145,8 +161,10 @@
       factsHtml(d, pace, currency) +
       moreHtml +
       '</div>' +
-      lampHtml(d, pace) +
-      '</div></section>';
+      tagHtml(d, pace) +
+      '</div>' +
+      '<div class="container hero__tape">' + tapeHtml(d) + '</div>' +
+      '</section>';
   }
 
   function quietHeroHtml(store, stores, settings) {
@@ -176,13 +194,21 @@
         '<span class="rhythm__label">' + esc(day.weekday) + '<span class="rhythm__date">' + Number(day.key.slice(8, 10)) + '</span></span>' +
         '</li>';
     }).join('');
+    var rate = Math.round(pace.dailyRate * 10) / 10;
     var sum = total > 0
-      ? 'Son 7 günde ' + esc(C.formatNumber(total)) + ' ürün yüklendi, günde ortalama ' + esc(C.formatNumber(pace.dailyRate)) + ' ürün.'
+      ? 'Son 7 günde ' + esc(C.formatNumber(total)) + ' ürün yüklendi, günde ortalama ' + esc(C.formatNumber(rate)) + ' ürün.'
       : 'Son 7 günde henüz yüklenen ürün yok.';
     return '<section class="band rhythm" aria-labelledby="rhythm-title"><div class="container">' +
+      '<div class="rhythm__panel">' +
       '<div class="section__head"><h2 id="rhythm-title">Son 7 gün</h2><p class="section__note">Bugünün sütunu en sağda.</p></div>' +
+      '<div class="rhythm__layout">' +
       '<ol class="rhythm__days">' + items + '</ol>' +
+      '<div class="rhythm__side">' +
+      '<p class="rhythm__rate"><strong>' + esc(C.formatNumber(rate)) + '</strong><span>ürün / gün</span></p>' +
       '<p class="rhythm__sum">' + sum + '</p>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
       '</div></section>';
   }
 
@@ -231,7 +257,8 @@
     }
     litIds = litNumbers;
     return '<section class="section shelf" id="raf" aria-labelledby="shelf-title"><div class="container">' +
-      '<div class="section__head"><h2 id="shelf-title">Ürün rafı</h2><p class="section__note">Yüklenenler lambanın altında ışıkta, kalanlar karanlıkta bekliyor.</p></div>' +
+      '<div class="section__head"><h2 id="shelf-title">Ürün rafı</h2>' +
+      '<p class="shelf__legend"><span class="legend-chip legend-chip--lit">' + esc(C.formatNumber(litCount)) + ' ışıkta</span><span class="legend-chip">' + esc(C.formatNumber(count - litCount)) + ' sırada</span></p></div>' +
       '<ol class="shelf__grid">' + items.join('') + '</ol>' +
       '</div></section>';
   }
@@ -296,16 +323,16 @@
     var main = '';
     if (primary) {
       main += activeHeroHtml(selected, primary, active, stores, settings);
+      main += shelfHtml(primary);
       main += rhythmHtml(primary);
       main += notesHtml(primary);
-      main += shelfHtml(primary);
     } else {
       litIds = [];
       main += quietHeroHtml(selected, stores, settings);
     }
     main += archiveHtml(selected, archived, settings);
 
-    appEl.innerHTML = topbarHtml(settings) + '<main class="page" id="main">' + main + '</main>' + footerHtml(settings) + lightboxHtml();
+    appEl.innerHTML = topbarHtml(settings, selected) + '<main class="page" id="main">' + main + '</main>' + footerHtml(settings) + lightboxHtml();
     document.body.classList.add('is-ready');
     updateThemeButton();
   }

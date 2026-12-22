@@ -18,9 +18,6 @@ body {
   margin: 0;
   overflow-x: clip;
   background-color: var(--color-paper);
-  background-image: var(--page-wash);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -31,7 +28,7 @@ body {
 }
 
 [data-theme='dark'] body {
-  font-weight: 380;
+  font-weight: 390;
 }
 
 [data-theme='light'] body {
@@ -50,7 +47,7 @@ ol, ul {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: var(--leading-tight);
+  line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--color-ink);
   text-wrap: balance;
@@ -79,7 +76,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent-strong);
+  color: var(--color-ink);
   text-decoration-thickness: 2px;
 }
 

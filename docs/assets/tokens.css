@@ -1,9 +1,8 @@
-/* Hallmark · v2.0.0 · build: custom · theme: toz-pastel (by request) · idea: "Dört toz renk — pembe, mavi, portakal, sarı — krem-pembe zemin üzerinde yumuşak lekeler gibi dağılır; sayaç, raf ve notlar aynı pastel ışıkta." · vibe: "yumuşak, neşeli, toz pastel" · paper: blush cream · accent: dusty pink · faces: Fraunces + Manrope · modes: light+dark · job: paket ilerlemesini tek bakışta görmek · hero: lamp-medallion */
+/* Hallmark · v2.0.0 · build: custom · theme: toz-atolye (by request) · idea: "Dört toz kumaş rengi — pembe, mavi, portakal, sarı — bir terzi tezgahında yan yana durur: ölçü şeridi ilerlemeyi gösterir, raf ürünleri ışığa çıkarır, notlar kumaş kartlarına iğnelenir." · vibe: "elle tutulur, işlek atölye defteri" · paper: warm chalk · accent: dusty pink · faces: Fraunces + Manrope · modes: light+dark · job: paket ilerlemesini tek bakışta görmek · hero: progress-tape */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, ilk turda kontrast ve taşma durumlarını ekran görüntüleriyle doğrulayıp düzelteceğim */
-/* Hallmark · waive 29 · guard: the soft pastel bloom sits only over the progress medallion, encodes the uploaded fraction, and never sits behind body text · reason: the four dusty pastel washes are the requested hero focal point of the toz-pastel theme */
 /* Hallmark · waive 26b · guard: the neutral root gate links no app stylesheet and has no aria-disabled markup or controls, so there is no pressed state to style · reason: the root sayfa is a single mesaj with no button, only a paket bağlantı bekleme notu */
-/* Hallmark · waive 83 · guard: the shelf renders the owner's own product photos, only uploaded ones at full warmth, one tile per product, lazy loaded · reason: the product shelf is the core content the user asked to see lit up as products are uploaded; ürün rafı paket ilerleme sayfasının ana içeriği */
-/* Hallmark · nav: wordmark and theme switch only · footer: one quiet line with the real last update time */
+/* Hallmark · waive 83 · guard: the shelf renders the owner's own product photos, only uploaded ones at full colour, one tile per product, lazy loaded · reason: the product shelf is the core content the user asked to see lit up as products are uploaded; ürün rafı paket ilerleme sayfasının ana içeriği */
+/* Hallmark · nav: wordmark, store tag and theme switch only · footer: one quiet line with the real last update time */
 
 @font-face {
   font-family: 'Fraunces';
@@ -51,12 +50,12 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-title: 1.75rem;
-  --text-section: clamp(2.5rem, 3vw, 3rem);
-  --text-display: clamp(2.75rem, 5vw, 4.5rem);
-  --text-figure: clamp(2.25rem, 3.2vw, 3rem);
-  --text-lamp: clamp(4.75rem, 8.2vw, 7.5rem);
-  --leading-tight: 1.05;
-  --leading-snug: 1.25;
+  --text-section: clamp(2rem, 2.6vw, 2.6rem);
+  --text-display: clamp(3.4rem, 7vw, 6.4rem);
+  --text-figure: clamp(1.5rem, 1.9vw, 1.9rem);
+  --text-tag: clamp(5rem, 9.4vw, 8rem);
+  --leading-tight: 0.95;
+  --leading-snug: 1.2;
   --leading-body: 1.6;
 
   /* Boşluk ölçeği */
@@ -66,19 +65,19 @@
   --space-sm: 12px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
-  --space-section: clamp(64px, 7vw, 112px);
+  --space-xl: 36px;
+  --space-2xl: 56px;
+  --space-3xl: 84px;
+  --space-4xl: 128px;
+  --space-section: clamp(56px, 6vw, 88px);
   --space-gutter: clamp(16px, 4vw, 40px);
-  --container: 1360px;
+  --container: 1320px;
 
   /* Köşeler */
   --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
   /* Hareket */
@@ -87,7 +86,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
-  --dur-long: 420ms;
+  --dur-long: 520ms;
 
   /* Katmanlar */
   --z-base: 1;
@@ -98,130 +97,107 @@
   --z-modal: 400;
   --z-toast: 500;
 
+  /* Dört toz kumaş renginin üzerine yazılan sabit mürekkep: her iki temada da koyu kalır */
+  --color-cloth-ink: oklch(25% 0.035 330);
+
   color-scheme: light;
 }
 
-/* Toz pastel (varsayılan): krem-pembe zemin üzerinde dört toz renk — pembe, mavi, portakal, sarı.
+/* Toz Atölye (varsayılan): düz krem zemin, mürekkep çizgileri ve dört toz kumaş rengi.
    Koyu tema sağ üstteki düğmeyle seçilir; sistem tercihi varsayılanı değiştirmez. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --color-paper: oklch(97.2% 0.014 35);
-  --color-paper-2: oklch(99% 0.006 60);
-  --color-paper-3: oklch(94.5% 0.02 20);
-  --color-ink: oklch(31% 0.035 350);
-  --color-ink-2: oklch(41% 0.035 350);
-  --color-muted: oklch(49% 0.035 350);
-  --color-rule: oklch(90% 0.025 20);
-  --color-rule-strong: oklch(80% 0.04 20);
-  --color-accent: oklch(81% 0.075 8);
-  --color-accent-strong: oklch(74% 0.09 8);
-  --color-accent-ink: oklch(28% 0.045 350);
-  --color-accent-text: oklch(45% 0.11 8);
-  --color-accent-soft: oklch(81% 0.075 8 / 0.26);
-  --color-accent-softer: oklch(81% 0.075 8 / 0.12);
-  --color-ember: oklch(68% 0.11 48);
-  --color-focus: oklch(48% 0.11 250);
-  --color-field-edge: oklch(56% 0.04 350);
-  --color-shadow: oklch(45% 0.06 350 / 0.14);
-  --color-scrim: oklch(30% 0.035 350 / 0.45);
-  --color-hover: oklch(94.5% 0.02 25);
-  --color-track: oklch(90% 0.028 25);
-  --color-danger: oklch(49% 0.16 25);
+  --color-paper: oklch(97.2% 0.014 55);
+  --color-paper-2: oklch(99.2% 0.005 60);
+  --color-paper-3: oklch(93.8% 0.022 45);
+  --color-ink: oklch(29% 0.045 330);
+  --color-ink-2: oklch(38% 0.042 332);
+  --color-muted: oklch(46% 0.036 332);
+  --color-rule: oklch(88% 0.022 30);
+  --color-rule-strong: oklch(64% 0.05 330);
+  --color-accent: oklch(81% 0.095 8);
+  --color-accent-strong: oklch(73% 0.11 8);
+  --color-accent-ink: oklch(29% 0.045 330);
+  --color-accent-text: oklch(43% 0.115 8);
+  --color-accent-soft: oklch(81% 0.095 8 / 0.32);
+  --color-accent-softer: oklch(81% 0.095 8 / 0.14);
+  --color-ember: oklch(64% 0.13 45);
+  --color-focus: oklch(46% 0.12 250);
+  --color-field-edge: oklch(52% 0.04 330);
+  --color-shadow: oklch(30% 0.05 330 / 0.16);
+  --color-scrim: oklch(24% 0.035 330 / 0.5);
+  --color-hover: oklch(93.2% 0.025 40);
+  --color-track: oklch(89% 0.03 30);
+  --color-danger: oklch(48% 0.17 25);
   --color-danger-soft: oklch(60% 0.16 25 / 0.13);
-  --color-badge-bg: oklch(31% 0.04 350 / 0.72);
-  --color-badge-ink: oklch(97.5% 0.01 60);
-  --color-success: oklch(45% 0.085 155);
-  --color-success-soft: oklch(62% 0.09 155 / 0.16);
+  --color-success: oklch(43% 0.095 152);
+  --color-success-soft: oklch(62% 0.09 152 / 0.16);
 
-  /* Dört toz renk: pembe, mavi, portakal, sarı */
-  --color-dusty-pink: oklch(78% 0.085 8);
-  --color-dusty-pink-soft: oklch(94% 0.032 8);
-  --color-dusty-pink-deep: oklch(47% 0.105 8);
-  --color-dusty-blue: oklch(76% 0.07 245);
-  --color-dusty-blue-soft: oklch(94% 0.028 245);
-  --color-dusty-blue-deep: oklch(45% 0.09 250);
-  --color-dusty-orange: oklch(80% 0.095 55);
-  --color-dusty-orange-soft: oklch(95% 0.032 55);
-  --color-dusty-orange-deep: oklch(51% 0.11 50);
-  --color-dusty-yellow: oklch(85% 0.1 95);
-  --color-dusty-yellow-soft: oklch(96% 0.04 95);
-  --color-dusty-yellow-deep: oklch(48% 0.085 88);
+  /* Dört toz kumaş rengi: pembe, mavi, portakal, sarı */
+  --color-dusty-pink: oklch(81% 0.095 8);
+  --color-dusty-pink-soft: oklch(93.6% 0.036 8);
+  --color-dusty-pink-deep: oklch(43% 0.115 8);
+  --color-dusty-blue: oklch(77% 0.085 242);
+  --color-dusty-blue-soft: oklch(93.6% 0.032 242);
+  --color-dusty-blue-deep: oklch(42% 0.095 250);
+  --color-dusty-orange: oklch(81% 0.105 55);
+  --color-dusty-orange-soft: oklch(94.2% 0.038 55);
+  --color-dusty-orange-deep: oklch(46% 0.12 48);
+  --color-dusty-yellow: oklch(86% 0.11 92);
+  --color-dusty-yellow-soft: oklch(95.2% 0.048 92);
+  --color-dusty-yellow-deep: oklch(43% 0.09 85);
 
-  --page-wash:
-    radial-gradient(1100px 640px at 4% -6%, oklch(78% 0.085 8 / 0.34), transparent 64%),
-    radial-gradient(1000px 620px at 98% 0%, oklch(76% 0.07 245 / 0.32), transparent 62%),
-    radial-gradient(900px 620px at 88% 96%, oklch(80% 0.095 55 / 0.28), transparent 64%),
-    radial-gradient(900px 580px at 6% 92%, oklch(85% 0.1 95 / 0.34), transparent 62%);
-  --bloom:
-    radial-gradient(circle at 36% 38%, oklch(78% 0.085 8 / 0.5) 0%, oklch(78% 0.085 8 / 0.16) 34%, oklch(78% 0.085 8 / 0) 56%),
-    radial-gradient(circle at 66% 36%, oklch(76% 0.07 245 / 0.42) 0%, oklch(76% 0.07 245 / 0.14) 32%, oklch(76% 0.07 245 / 0) 54%),
-    radial-gradient(circle at 50% 68%, oklch(80% 0.095 55 / 0.4) 0%, oklch(80% 0.095 55 / 0.12) 36%, oklch(80% 0.095 55 / 0) 60%),
-    radial-gradient(circle at 62% 60%, oklch(85% 0.1 95 / 0.36) 0%, oklch(85% 0.1 95 / 0.1) 38%, oklch(85% 0.1 95 / 0) 62%);
-  --filter-waiting: grayscale(0.5) contrast(0.8) brightness(1.06);
-  --opacity-waiting: 0.55;
-  --shadow-raised: 0 1px 2px var(--color-shadow);
+  --filter-waiting: grayscale(0.65) contrast(0.85) brightness(1.04);
+  --opacity-waiting: 0.48;
   --theme-icon-display: block;
   --theme-icon-light: none;
 }
 
-/* Koyu tema (isteğe bağlı): erik-kömürü zemin üzerinde aynı dört toz renk. */
+/* Koyu tema (isteğe bağlı): gece mürekkebi zemin üzerinde aynı dört toz kumaş rengi. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --color-paper: oklch(24% 0.022 320);
-  --color-paper-2: oklch(28% 0.024 320);
-  --color-paper-3: oklch(32.5% 0.028 320);
-  --color-ink: oklch(94% 0.014 60);
-  --color-ink-2: oklch(85% 0.02 40);
-  --color-muted: oklch(74% 0.025 350);
-  --color-rule: oklch(37% 0.028 320);
-  --color-rule-strong: oklch(48% 0.035 330);
-  --color-accent: oklch(82% 0.07 5);
-  --color-accent-strong: oklch(87% 0.06 5);
-  --color-accent-ink: oklch(24% 0.03 320);
-  --color-accent-text: oklch(85% 0.075 5);
-  --color-accent-soft: oklch(82% 0.07 5 / 0.18);
-  --color-accent-softer: oklch(82% 0.07 5 / 0.1);
-  --color-ember: oklch(76% 0.1 48);
+  --color-paper: oklch(23% 0.024 325);
+  --color-paper-2: oklch(27% 0.028 325);
+  --color-paper-3: oklch(32% 0.032 325);
+  --color-ink: oklch(95% 0.014 60);
+  --color-ink-2: oklch(86% 0.02 45);
+  --color-muted: oklch(76% 0.026 340);
+  --color-rule: oklch(37% 0.03 325);
+  --color-rule-strong: oklch(56% 0.045 330);
+  --color-accent: oklch(82% 0.08 5);
+  --color-accent-strong: oklch(88% 0.07 5);
+  --color-accent-ink: oklch(23% 0.03 325);
+  --color-accent-text: oklch(85% 0.08 5);
+  --color-accent-soft: oklch(82% 0.08 5 / 0.2);
+  --color-accent-softer: oklch(82% 0.08 5 / 0.1);
+  --color-ember: oklch(78% 0.11 48);
   --color-focus: oklch(82% 0.09 245);
-  --color-field-edge: oklch(60% 0.03 330);
-  --color-shadow: oklch(12% 0.02 320 / 0.5);
-  --color-scrim: oklch(16% 0.02 320 / 0.72);
-  --color-hover: oklch(33% 0.03 325);
-  --color-track: oklch(36% 0.028 320);
-  --color-danger: oklch(76% 0.12 25);
-  --color-danger-soft: oklch(76% 0.12 25 / 0.16);
-  --color-badge-bg: oklch(20% 0.02 320 / 0.8);
-  --color-badge-ink: oklch(96% 0.012 60);
-  --color-success: oklch(79% 0.08 155);
-  --color-success-soft: oklch(79% 0.08 155 / 0.16);
+  --color-field-edge: oklch(62% 0.03 330);
+  --color-shadow: oklch(10% 0.02 320 / 0.55);
+  --color-scrim: oklch(14% 0.02 320 / 0.76);
+  --color-hover: oklch(33% 0.032 325);
+  --color-track: oklch(36% 0.03 325);
+  --color-danger: oklch(78% 0.12 25);
+  --color-danger-soft: oklch(78% 0.12 25 / 0.16);
+  --color-success: oklch(80% 0.09 152);
+  --color-success-soft: oklch(80% 0.09 152 / 0.16);
 
-  --color-dusty-pink: oklch(75% 0.075 8);
-  --color-dusty-pink-soft: oklch(33% 0.038 5);
-  --color-dusty-pink-deep: oklch(86% 0.07 8);
-  --color-dusty-blue: oklch(75% 0.06 245);
-  --color-dusty-blue-soft: oklch(32% 0.032 245);
-  --color-dusty-blue-deep: oklch(84% 0.07 245);
-  --color-dusty-orange: oklch(79% 0.08 55);
-  --color-dusty-orange-soft: oklch(33% 0.034 50);
-  --color-dusty-orange-deep: oklch(86% 0.075 55);
-  --color-dusty-yellow: oklch(85% 0.08 95);
-  --color-dusty-yellow-soft: oklch(32% 0.028 85);
-  --color-dusty-yellow-deep: oklch(90% 0.075 95);
+  --color-dusty-pink: oklch(78% 0.085 8);
+  --color-dusty-pink-soft: oklch(31% 0.045 5);
+  --color-dusty-pink-deep: oklch(86% 0.075 8);
+  --color-dusty-blue: oklch(77% 0.075 242);
+  --color-dusty-blue-soft: oklch(30% 0.04 242);
+  --color-dusty-blue-deep: oklch(85% 0.07 242);
+  --color-dusty-orange: oklch(80% 0.09 55);
+  --color-dusty-orange-soft: oklch(32% 0.045 50);
+  --color-dusty-orange-deep: oklch(87% 0.08 55);
+  --color-dusty-yellow: oklch(86% 0.09 92);
+  --color-dusty-yellow-soft: oklch(32% 0.035 85);
+  --color-dusty-yellow-deep: oklch(90% 0.08 92);
 
-  --page-wash:
-    radial-gradient(1100px 640px at 4% -6%, oklch(75% 0.075 8 / 0.16), transparent 64%),
-    radial-gradient(1000px 620px at 98% 0%, oklch(75% 0.06 245 / 0.16), transparent 62%),
-    radial-gradient(900px 620px at 88% 96%, oklch(79% 0.08 55 / 0.12), transparent 64%),
-    radial-gradient(900px 580px at 6% 92%, oklch(85% 0.08 95 / 0.1), transparent 62%);
-  --bloom:
-    radial-gradient(circle at 36% 38%, oklch(75% 0.075 8 / 0.34) 0%, oklch(75% 0.075 8 / 0.1) 34%, oklch(75% 0.075 8 / 0) 56%),
-    radial-gradient(circle at 66% 36%, oklch(75% 0.06 245 / 0.3) 0%, oklch(75% 0.06 245 / 0.09) 32%, oklch(75% 0.06 245 / 0) 54%),
-    radial-gradient(circle at 50% 68%, oklch(79% 0.08 55 / 0.26) 0%, oklch(79% 0.08 55 / 0.08) 36%, oklch(79% 0.08 55 / 0) 60%),
-    radial-gradient(circle at 62% 60%, oklch(85% 0.08 95 / 0.22) 0%, oklch(85% 0.08 95 / 0.06) 38%, oklch(85% 0.08 95 / 0) 62%);
-  --filter-waiting: grayscale(0.4) brightness(0.72);
-  --opacity-waiting: 0.7;
-  --shadow-raised: none;
+  --filter-waiting: grayscale(0.35) brightness(0.72);
+  --opacity-waiting: 0.62;
   --theme-icon-display: none;
   --theme-icon-light: block;
 }
