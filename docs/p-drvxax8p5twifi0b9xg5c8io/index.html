@@ -6,15 +6,16 @@
   <title>Etsy Tracker · Paket takibi</title>
   <meta name="description" content="Etsy Tracker: yüklenen ürün sayısı, paket ilerlemesi, hak ediş ve ürün rafı tek sayfada.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1c1410">
+  <meta name="theme-color" content="#fff3ef">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('etsy-tracker-theme');
-        var theme = (stored === 'light' || stored === 'dark') ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var theme = (stored === 'dark') ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
-      } catch (e) { /* varsayılan karanlık */ }
+      } catch (e) { /* varsayılan açık toz pastel */ }
     })();
   </script>
   <link rel="preload" href="../assets/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>

@@ -1,7 +1,7 @@
-/* Hallmark · v2.0.0 · build: custom · theme: warm-lamp (by request) · surface: yerel panel · idea: "Arkadaş sayfasının sıcak tezgahı çalışan bir düzene indirgenir: lamba sayacı, bugünün kontrolleri ve yayın durumu aynı ışıkta." · vibe: "sakin çalışma tezgahı" · paper: espresso/cream · accent: honey amber · faces: Fraunces + Manrope · modes: light+dark · job: durum güncellemek ve yayını izlemek · hero: pkg-card */
+/* Hallmark · v2.0.0 · build: custom · theme: toz-pastel (by request) · surface: yerel panel · idea: "Arkadaş sayfasının toz pastel düzeni çalışan bir panele iner: dört toz renkli kartlar, pembe sayaç ve yumuşak yayın durumu." · vibe: "yumuşak, neşeli çalışma tezgahı" · paper: blush cream · accent: dusty pink · faces: Fraunces + Manrope · modes: light+dark · job: durum güncellemek ve yayını izlemek · hero: pkg-card */
 /* Hallmark · pre-emit critique: P4 H3 E4 S4 R5 V4 · weakest: E (panel), canlı testte taşma ve kontrast ekran görüntüleriyle doğrulanacak */
 /* Hallmark · waive 24b · guard: outer rhythm uses the 4px spacing tokens from tokens.css, the 2px half-steps appear only inside dense control chrome for optical alignment · reason: a working panel needs tighter control spacing than an editorial page, and no readability or tap-target guard is reduced */
-/* Hallmark · waive 65 · guard: the warm cream paper and honey amber pairing is the user-pinned "Sıcak lamba ışığı" brief; the serif is Fraunces with Turkish glyphs and body text stays Manrope at 4.5:1 or better in both modes · reason: user explicitly requested this cozy warm palette and serif display pairing */
+/* Hallmark · waive 65 · guard: the blush-cream paper with dusty pink, blue, orange and yellow accents is the user-requested "toz" palette; the serif is Fraunces with Turkish glyphs and body text stays Manrope at 4.5:1 or better in both modes · reason: user explicitly asked for these dusty pastel tones after the darker theme */
 
 html,
 body {
@@ -10,7 +10,10 @@ body {
 
 .panel-body {
   min-height: 100svh;
-  background: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image: var(--page-wash);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 h1,
@@ -340,7 +343,12 @@ h3 {
   display: grid;
   gap: 18px;
   padding: clamp(18px, 2.2vw, 28px);
-  background: var(--color-paper-2);
+  background:
+    radial-gradient(520px 260px at 0% 0%, var(--color-dusty-pink-soft), transparent 70%),
+    radial-gradient(520px 260px at 100% 0%, var(--color-dusty-blue-soft), transparent 70%),
+    radial-gradient(560px 280px at 78% 110%, var(--color-dusty-yellow-soft), transparent 72%),
+    radial-gradient(460px 240px at 10% 105%, var(--color-dusty-orange-soft), transparent 72%),
+    var(--color-paper-2);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
@@ -494,7 +502,7 @@ h3 {
   width: 100%;
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-dusty-pink), var(--color-dusty-orange));
   transform-origin: left center;
   transition: transform var(--dur-long) var(--ease-out);
 }
@@ -542,7 +550,7 @@ h3 {
   display: grid;
   gap: 14px;
   padding: 18px;
-  background: var(--color-paper);
+  background: var(--color-dusty-yellow-soft);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-md);
 }
@@ -711,9 +719,21 @@ h3 {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 0 10px 12px;
-  border-left: 2px solid var(--color-rule-strong);
-  margin-top: 6px;
+  padding: 10px 0 0;
+  border-top: 3px solid var(--color-dusty-pink);
+  margin-top: 8px;
+}
+
+.note-row:nth-child(4n + 2) {
+  border-top-color: var(--color-dusty-blue);
+}
+
+.note-row:nth-child(4n + 3) {
+  border-top-color: var(--color-dusty-orange);
+}
+
+.note-row:nth-child(4n + 4) {
+  border-top-color: var(--color-dusty-yellow);
 }
 
 .note-row__body {
@@ -803,7 +823,20 @@ h3 {
   padding: 14px 16px;
   background: var(--color-paper-2);
   border: 1px solid var(--color-rule);
+  border-top: 4px solid var(--color-dusty-pink);
   border-radius: var(--radius-md);
+}
+
+.archive-row:nth-child(4n + 2) {
+  border-top-color: var(--color-dusty-blue);
+}
+
+.archive-row:nth-child(4n + 3) {
+  border-top-color: var(--color-dusty-orange);
+}
+
+.archive-row:nth-child(4n + 4) {
+  border-top-color: var(--color-dusty-yellow);
 }
 
 .archive-row__main {
@@ -893,7 +926,16 @@ h3 {
   padding: 18px;
   background: var(--color-paper-2);
   border: 1px solid var(--color-rule);
+  border-top: 4px solid var(--color-dusty-pink);
   border-radius: var(--radius-lg);
+}
+
+#share-card {
+  border-top-color: var(--color-dusty-orange);
+}
+
+#images-card {
+  border-top-color: var(--color-dusty-blue);
 }
 
 .side-card__head {
@@ -1091,7 +1133,7 @@ h3 {
   width: 100%;
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-dusty-blue), var(--color-dusty-pink));
   transform-origin: left center;
   transition: transform var(--dur-short) var(--ease-out);
 }

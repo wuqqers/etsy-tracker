@@ -6,14 +6,16 @@
   <title>Etsy Tracker · Panel</title>
   <meta name="description" content="Etsy Tracker yerel paneli: paket ilerlemesini, ürün rafını ve arkadaş sayfası yayınını tek ekrandan yönet.">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fff3ef">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('etsy-tracker-theme');
-        var theme = (stored === 'light' || stored === 'dark') ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var theme = (stored === 'dark') ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
-      } catch (e) { /* varsayılan karanlık */ }
+      } catch (e) { /* varsayılan açık toz pastel */ }
     })();
   </script>
   <link rel="preload" href="/shared/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>

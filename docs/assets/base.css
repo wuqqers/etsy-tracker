@@ -17,7 +17,10 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image: var(--page-wash);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);

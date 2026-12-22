@@ -185,12 +185,24 @@
 }
 
 .hero__facts {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg);
   margin-top: var(--space-xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-rule-strong);
+  padding-top: var(--space-lg);
+}
+
+/* Dört toz rengin yan yana durduğu ince şerit: pembe, mavi, portakal, sarı */
+.hero__facts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-dusty-pink) 0%, var(--color-dusty-blue) 34%, var(--color-dusty-orange) 67%, var(--color-dusty-yellow) 100%);
 }
 
 .fact {
@@ -406,7 +418,7 @@
 .band {
   margin-top: var(--space-3xl);
   padding-block: var(--space-2xl);
-  background: var(--color-paper-2);
+  background: linear-gradient(120deg, var(--color-dusty-pink-soft) 0%, var(--color-dusty-blue-soft) 34%, var(--color-dusty-orange-soft) 68%, var(--color-dusty-yellow-soft) 100%);
   border-block: 1px solid var(--color-rule);
 }
 
@@ -452,7 +464,19 @@
   display: block;
   width: 100%;
   border-radius: var(--radius-xs) var(--radius-xs) 0 0;
-  background: var(--color-accent);
+  background: var(--color-dusty-pink);
+}
+
+.rhythm__day:nth-child(4n + 2) .rhythm__bar {
+  background: var(--color-dusty-blue);
+}
+
+.rhythm__day:nth-child(4n + 3) .rhythm__bar {
+  background: var(--color-dusty-orange);
+}
+
+.rhythm__day:nth-child(4n + 4) .rhythm__bar {
+  background: var(--color-dusty-yellow);
 }
 
 .rhythm__label {
@@ -488,8 +512,25 @@
 }
 
 .note {
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-rule-strong);
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  border-top: 3px solid var(--color-dusty-pink);
+  border-radius: var(--radius-md);
+  background: var(--color-dusty-pink-soft);
+}
+
+.note:nth-child(4n + 2) {
+  border-top-color: var(--color-dusty-blue);
+  background: var(--color-dusty-blue-soft);
+}
+
+.note:nth-child(4n + 3) {
+  border-top-color: var(--color-dusty-orange);
+  background: var(--color-dusty-orange-soft);
+}
+
+.note:nth-child(4n + 4) {
+  border-top-color: var(--color-dusty-yellow);
+  background: var(--color-dusty-yellow-soft);
 }
 
 .note__date {
@@ -624,8 +665,21 @@
   gap: var(--space-md);
   padding: var(--space-lg);
   border: 1px solid var(--color-rule);
+  border-top: 4px solid var(--color-dusty-pink);
   border-radius: var(--radius-md);
   background: var(--color-paper-2);
+}
+
+.receipt:nth-child(4n + 2) {
+  border-top-color: var(--color-dusty-blue);
+}
+
+.receipt:nth-child(4n + 3) {
+  border-top-color: var(--color-dusty-orange);
+}
+
+.receipt:nth-child(4n + 4) {
+  border-top-color: var(--color-dusty-yellow);
 }
 
 .receipt__head {
