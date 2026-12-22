@@ -106,7 +106,12 @@ function normalizeState(input) {
     settings: {
       siteTitle: String(settings.siteTitle || 'Etsy Tracker').slice(0, 60),
       defaultUnitPrice: Math.max(0, Number(settings.defaultUnitPrice) || 0),
-      currency: String(settings.currency || '₺').slice(0, 8)
+      currency: String(settings.currency || '₺').slice(0, 8),
+      pin: settings.pin && typeof settings.pin === 'object' && settings.pin.hash ? {
+        salt: String(settings.pin.salt || '').slice(0, 64),
+        hash: String(settings.pin.hash || '').slice(0, 64),
+        iterations: Math.max(10000, Math.min(1000000, Math.round(Number(settings.pin.iterations) || 150000)))
+      } : null
     },
     stores: input.stores.map((s, i) => ({
       id: String(s.id || 'store-' + i).slice(0, 80),

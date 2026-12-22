@@ -135,6 +135,128 @@
   display: var(--theme-icon-display);
 }
 
+/* PIN kapısı */
+.pin-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 70svh;
+  padding: var(--space-2xl) var(--space-gutter);
+}
+
+.pin-gate__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.pin-gate__mark {
+  display: grid;
+  grid-template-columns: repeat(2, 16px);
+  gap: var(--space-2xs);
+  width: max-content;
+  padding: var(--space-2xs);
+  border: 2px solid var(--color-cloth-ink);
+  border-radius: 8px;
+  background: var(--color-cloth-ink);
+}
+
+.pin-gate__mark span {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.pin-gate__mark span:nth-child(1) {
+  background: var(--color-dusty-pink);
+}
+
+.pin-gate__mark span:nth-child(2) {
+  background: var(--color-dusty-blue);
+}
+
+.pin-gate__mark span:nth-child(3) {
+  background: var(--color-dusty-orange);
+}
+
+.pin-gate__mark span:nth-child(4) {
+  background: var(--color-dusty-yellow);
+}
+
+.pin-gate__title {
+  margin-top: var(--space-md);
+  font-size: var(--text-section);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.pin-gate__text {
+  margin-top: var(--space-xs);
+  color: var(--color-ink-2);
+  line-height: 1.55;
+}
+
+.pin-gate__form {
+  display: flex;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}
+
+.pin-gate__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pin-gate__input::placeholder {
+  color: var(--color-muted);
+  letter-spacing: 0.2em;
+}
+
+.pin-gate__submit {
+  min-height: 52px;
+  padding: 0 var(--space-lg);
+  border: 2px solid var(--color-cloth-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-dusty-pink);
+  color: var(--color-cloth-ink);
+  font-weight: 800;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.pin-gate__submit:hover {
+  background: var(--color-dusty-yellow);
+}
+
+.pin-gate__error {
+  margin-top: var(--space-sm);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pin-gate__foot {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: 2px dashed var(--color-rule-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
 /* Metin düğmeleri */
 .text-btn {
   display: inline-flex;
@@ -247,7 +369,7 @@
   color: var(--color-ink);
 }
 
-/* Üç toz kumaş etiketi: hak ediş, paket değeri, tahmini bitiş */
+/* Üç toz kumaş etiketi: kazanç, paket değeri, tahmini bitiş */
 .hero__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -18,7 +18,8 @@ const state = {
   settings: {
     siteTitle: 'Etsy Tracker',
     defaultUnitPrice: 20,
-    currency: '₺'
+    currency: '₺',
+    pin: null
   },
   stores: [
     { id: 'store-marryhome', name: 'MarryHome', nextProductNumber: 117 }

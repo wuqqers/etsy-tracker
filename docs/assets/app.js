@@ -5,6 +5,7 @@
   var C = window.TrackerCore;
   var THEME_KEY = 'etsy-tracker-theme';
   var STORE_KEY = 'etsy-tracker-store';
+  var UNLOCK_KEY = 'etsy-tracker-unlock';
   var appEl = document.getElementById('app');
   var state = null;
   var selectedStoreId = null;
@@ -43,6 +44,40 @@
 
   function storeName(store) {
     return store && store.name ? store.name : 'Mağaza';
+  }
+
+  function pinInfo() {
+    var pin = state && state.settings && state.settings.pin;
+    return pin && pin.hash ? pin : null;
+  }
+
+  function isUnlocked() {
+    var pin = pinInfo();
+    if (!pin) return true;
+    try { return sessionStorage.getItem(UNLOCK_KEY) === pin.hash; } catch (e) { return false; }
+  }
+
+  function pinGateHtml(store) {
+    return '<main class="page" id="main"><section class="pin-gate" aria-labelledby="pin-title">' +
+      '<div class="pin-gate__card" id="pin-gate">' +
+      '<span class="pin-gate__mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
+      '<h1 class="pin-gate__title" id="pin-title">Atölye kapısı</h1>' +
+      '<p class="pin-gate__text">Bu sayfa PIN ile korunuyor. PIN’i mağaza sahibinden iste.</p>' +
+      '<form class="pin-gate__form" id="pin-form" novalidate>' +
+      '<label class="visually-hidden" for="pin-input">PIN</label>' +
+      '<input class="pin-gate__input" id="pin-input" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="• • • •" aria-describedby="pin-error">' +
+      '<button class="pin-gate__submit" type="submit">Aç</button>' +
+      '</form>' +
+      '<p class="pin-gate__error" id="pin-error" role="alert" hidden></p>' +
+      '<p class="pin-gate__foot">' + esc(storeName(store)) + ' · Etsy Tracker</p>' +
+      '</div></section></main>';
+  }
+
+  function setPinError(message) {
+    var el = document.getElementById('pin-error');
+    if (!el) return;
+    el.textContent = message || '';
+    el.hidden = !message;
   }
 
   function currencyOf(pkg, settings) {
@@ -86,7 +121,7 @@
       eta = 'Veri bekleniyor';
     }
     return '<dl class="hero__facts">' +
-      '<div class="fact"><dt class="fact__label">Hak ediş</dt><dd class="fact__value">' + esc(C.formatMoney(d.earned, currency)) + '</dd></div>' +
+      '<div class="fact"><dt class="fact__label">Kazanç</dt><dd class="fact__value">' + esc(C.formatMoney(d.earned, currency)) + '</dd></div>' +
       '<div class="fact"><dt class="fact__label">Paket değeri</dt><dd class="fact__value">' + esc(C.formatMoney(d.packageValue, currency)) + '</dd></div>' +
       '<div class="fact"><dt class="fact__label">Tahmini bitiş</dt><dd class="fact__value fact__value--date">' + esc(eta) + '</dd></div>' +
       '</dl>';
@@ -316,6 +351,16 @@
     var stores = Array.isArray(state.stores) ? state.stores : [];
     var selected = stores.filter(function (s) { return s.id === selectedStoreId; })[0] || stores[0] || null;
     if (selected) selectedStoreId = selected.id;
+    if (!isUnlocked()) {
+      if (!document.getElementById('pin-gate')) {
+        appEl.innerHTML = topbarHtml(settings, selected) + pinGateHtml(selected);
+        document.body.classList.add('is-ready');
+        updateThemeButton();
+        var pinInput = document.getElementById('pin-input');
+        if (pinInput) pinInput.focus();
+      }
+      return;
+    }
     var active = selected ? C.activePackages(state, selected.id) : [];
     var archived = selected ? C.archivedPackages(state, selected.id) : [];
     var primary = active[0] || null;
@@ -405,6 +450,37 @@
     lightboxIndex = (lightboxIndex + step + litIds.length) % litIds.length;
     lightboxUpdate();
   }
+
+  appEl.addEventListener('submit', function (event) {
+    if (!event.target || event.target.id !== 'pin-form') return;
+    event.preventDefault();
+    var input = document.getElementById('pin-input');
+    var pin = input ? input.value.trim() : '';
+    var info = pinInfo();
+    if (!info) { render(); return; }
+    if (!/^\d{4,8}$/.test(pin)) {
+      setPinError('PIN 4–8 haneli bir sayı olmalı.');
+      if (input) input.focus();
+      return;
+    }
+    setPinError('');
+    var button = event.target.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    C.verifyPin(pin, info).then(function (ok) {
+      if (!ok) {
+        setPinError('PIN yanlış. Bir daha dene.');
+        if (input) { input.value = ''; input.focus(); }
+        return;
+      }
+      try { sessionStorage.setItem(UNLOCK_KEY, info.hash); } catch (e) { /* oturumluk açılır */ }
+      render();
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      setPinError('PIN kontrol edilemedi; sayfayı yenile.');
+    }).then(function () {
+      if (button) button.disabled = false;
+    });
+  });
 
   appEl.addEventListener('click', function (event) {
     var storeBtn = event.target.closest('[data-store-id]');

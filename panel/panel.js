@@ -283,7 +283,7 @@
         '<p class="stat-main__figure"><span class="stat-main__count">' + esc(C.formatNumber(d.uploaded)) + '</span><span class="stat-main__target">/ ' + esc(C.formatNumber(d.target)) + '</span></p>' +
       '</div>' +
       '<div class="stat-money">' +
-        '<p class="stat-money__label">Hak ediş</p>' +
+        '<p class="stat-money__label">Kazanç</p>' +
         '<p class="stat-money__value">' + esc(C.formatMoney(d.earned, currency)) + '</p>' +
         '<p class="stat-money__sub">Paket değeri ' + esc(C.formatMoney(d.packageValue, currency)) + ' · Kalan ' + esc(C.formatNumber(d.remaining)) + ' ürün</p>' +
       '</div>' +
@@ -296,7 +296,7 @@
       var digits = C.whatsappDigits(config.whatsappNumber);
       html += '<div class="complete-banner">' +
         '<div><p class="complete-banner__title">Bu paket tamamlandı</p>' +
-        '<p class="complete-banner__text">' + esc(C.formatNumber(d.uploaded)) + ' ürün yüklendi, hak ediş ' + esc(C.formatMoney(d.earned, currency)) + '. Arkadaşına haber verebilir ya da yeni pakete geçebilirsin.</p></div>' +
+        '<p class="complete-banner__text">' + esc(C.formatNumber(d.uploaded)) + ' ürün yüklendi, kazanç ' + esc(C.formatMoney(d.earned, currency)) + '. Arkadaşına haber verebilir ya da yeni pakete geçebilirsin.</p></div>' +
         '<div class="complete-banner__actions">' +
           '<button class="btn btn--wa btn--sm" type="button" data-action="share-package" data-pkg-id="' + esc(pkg.id) + '">WhatsApp’tan bildir</button>' +
           '<button class="btn btn--primary btn--sm" type="button" data-action="new-package">Yeni paket başlat</button>' +
@@ -893,6 +893,8 @@
     document.getElementById('set-price').value = settings.defaultUnitPrice != null ? settings.defaultUnitPrice : 20;
     document.getElementById('set-currency').value = settings.currency || '₺';
     document.getElementById('set-productdir').value = config.productDir || '';
+    document.getElementById('set-pin').value = '';
+    renderSettingsPin();
     renderSettingsStores();
     document.getElementById('settings-dialog').showModal();
     var first = document.getElementById('set-title');
@@ -945,6 +947,47 @@
     }).catch(function (err) {
       toast(err && err.message ? err.message : 'Ayarlar kaydedilemedi.', 'error');
     });
+  }
+
+  function hasPin() {
+    return !!(state.settings && state.settings.pin && state.settings.pin.hash);
+  }
+
+  function renderSettingsPin() {
+    var status = document.getElementById('pin-status');
+    var removeBtn = document.getElementById('pin-remove');
+    if (status) {
+      status.textContent = hasPin()
+        ? 'PIN açık: arkadaş sayfası PIN girilmeden görünmüyor.'
+        : 'Arkadaş sayfası şu an PIN istemiyor.';
+    }
+    if (removeBtn) removeBtn.hidden = !hasPin();
+  }
+
+  function submitPinForm() {
+    var input = document.getElementById('set-pin');
+    var pin = input.value.trim();
+    if (!/^\d{4,8}$/.test(pin)) {
+      toast('PIN 4–8 haneli bir sayı olmalı.', 'error');
+      input.focus();
+      return;
+    }
+    C.hashPin(pin).then(function (info) {
+      state.settings.pin = info;
+      input.value = '';
+      renderSettingsPin();
+      queueSave();
+      toast('PIN kaydedildi; arkadaş sayfası artık PIN soracak.');
+    }).catch(function (err) {
+      toast(err && err.message ? err.message : 'PIN kaydedilemedi.', 'error');
+    });
+  }
+
+  function removePin() {
+    state.settings.pin = null;
+    renderSettingsPin();
+    queueSave();
+    toast('PIN kaldırıldı; arkadaş sayfası yeniden açık.');
   }
 
   function renameStore(storeId) {
@@ -1011,7 +1054,7 @@
     document.getElementById('celebrate-text').textContent = (store ? store.name + ' mağazasında ' : '') + C.formatNumber(d.target) + ' ürünün tamamı yüklendi. Eline sağlık; arkadaşına haber vermek ister misin?';
     document.getElementById('celebrate-stats').innerHTML =
       '<div><dt>Yüklenen</dt><dd>' + esc(C.formatNumber(d.uploaded)) + ' / ' + esc(C.formatNumber(d.target)) + '</dd></div>' +
-      '<div><dt>Hak ediş</dt><dd>' + esc(C.formatMoney(d.earned, currency)) + '</dd></div>' +
+      '<div><dt>Kazanç</dt><dd>' + esc(C.formatMoney(d.earned, currency)) + '</dd></div>' +
       '<div><dt>Paket değeri</dt><dd>' + esc(C.formatMoney(d.packageValue, currency)) + '</dd></div>';
     var digits = C.whatsappDigits(config.whatsappNumber);
     var shareBtn = document.getElementById('celebrate-share');
@@ -1037,6 +1080,8 @@
       toggleTheme();
     } else if (action === 'open-settings') {
       openSettings();
+    } else if (action === 'remove-pin') {
+      removePin();
     } else if (action === 'focus-publish') {
       if (publishCard.scrollIntoView) publishCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
       var retry = publishCard.querySelector('[data-action="retry-publish"]');
@@ -1206,6 +1251,7 @@
     else if (kind === 'correction') submitCorrection(form);
     else if (kind === 'note') submitNote(form);
     else if (kind === 'settings-general') submitSettingsGeneral();
+    else if (kind === 'settings-pin') submitPinForm();
     else if (kind === 'store-add') submitStoreAdd();
   });
 

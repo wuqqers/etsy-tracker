@@ -6,7 +6,7 @@ Arkadaşının tek bağlantıyla canlı takip edebileceği, senin de kendi bilgi
 - **Depo:** <https://github.com/wuqqers/etsy-tracker> (herkese açık; sayfa yalnızca tahmin edilemeyen bağlantıyla bulunur, ayrıca `noindex` ve `robots.txt` ile arama motorlarına kapalıdır)
 - **Kök sayfa:** <https://wuqqers.github.io/etsy-tracker/> (nötr tanıtım; slug içermez)
 
-> Gizlilik notu: Bağlantıdaki rastgele slug bir şifre değildir, sadece adresin tahmin edilmesini zorlaştırır. Adresi yalnızca görmesini istediğin kişiyle paylaş. WhatsApp numaran ve panel ayarların siteye hiçbir zaman gönderilmez.
+> Gizlilik notu: Bağlantıdaki rastgele slug bir şifre değildir, sadece adresin tahmin edilmesini zorlaştırır. Adresi yalnızca görmesini istediğin kişiyle paylaş. İstersen **Ayarlar → Gizlilik** bölümünden sayfa PIN’i koyabilirsin; PIN arkadaş sayfasını açar ama `data.json` dosyasını doğrudan okuyan teknik birini durdurmaz. WhatsApp numaran ve panel ayarların siteye hiçbir zaman gönderilmez.
 
 ## Günlük kullanım
 
@@ -22,21 +22,22 @@ Kısayol çalışmazsa proje klasöründeki `Etsy Tracker.vbs` dosyasına çift 
 
 ## Arkadaş sayfası
 
-- Lamba sayacı: yüklenen / hedef, yüzde, hak ediş ve paket değeri, son 7 günün temposuna göre tahmini bitiş.
+- İlerleme etiketi: yüklenen / hedef, yüzde, kazanç ve paket değeri, son 7 günün temposuna göre tahmini bitiş.
 - **Son 7 gün** çubukları ve günlük ortalama.
 - **Ürün rafı:** her `Ürün N` klasöründen `1.jpg` otomatik olarak 760 px webp'ye çevrilir. Paket aralığındaki yüklenen ürünler sıcak ve parlak, kalanlar soluk ve kilitli görünür. Yüklenen bir kareye tıklayınca büyük görsel (lightbox) açılır; oklarla gezilir, `Esc` ile kapanır.
 - **Biten paketler:** arşivdeki paketler fiş görünümünde listelenir (yüklenen ürün, ürün başı fiyat, toplam).
-- Birden fazla mağaza varsa üstte sekme olarak görünür. Karanlık varsayılandır; sistem teması açıksa açık tema, değilse koyu tema açılır ve seçim tarayıcıda hatırlanır.
+- Birden fazla mağaza varsa üstte sekme olarak görünür. Açık tema varsayılandır; koyu tema sağ üstteki düğmeyle seçilir ve tarayıcıda hatırlanır.
+- PIN koyduysan sayfa önce “Atölye kapısı” ekranını gösterir; PIN aynı tarayıcıda oturum boyunca bir kez girilir.
 - Sayfa 60 saniyede bir `data.json` dosyasını yoklar; sen yayınladıktan sonra arkadaşının sayfası da kendiliğinden güncellenir.
 
-Para her yerde **hak ediş** ve **paket değeri** olarak gösterilir; ödendi ödenmedi bilgisi içermez. Paket açılırken ürün başı fiyat o pakete sabitlenir; sonradan değiştirdiğin varsayılan fiyat eski paketleri etkilemez.
+Para her yerde **kazanç** ve **paket değeri** olarak gösterilir; ödendi ödenmedi bilgisi içermez. Paket açılırken ürün başı fiyat o pakete sabitlenir; sonradan değiştirdiğin varsayılan fiyat eski paketleri etkilemez.
 
 ## Paketler, arşiv ve ayarlar
 
 - **Yeni paket başlat:** ürün aralığı ve ad, bir önceki paketin hedefinden devam edecek şekilde önceden dolar (ör. `Ürün 1–116` bitince `Ürün 117–232`). Aralık, hedef veya ad alanlarından birini değiştirince diğerleri uyumlu şekilde güncellenir.
 - **Düzenle:** aktif ya da arşivdeki bir paketin adı, aralığı, hedefi, ürün başı fiyatı ve tarihi değiştirilebilir.
 - **Manuel arşiv kaydı:** sistemden önce biten paketleri (yüklenen ürün, hedef, ürün başı fiyat, bitiş tarihi) elle arşive ekleyebilirsin. Manuel kayıtlar düzenlenip silinebilir.
-- **Ayarlar (dişli simgesi):** sayfa başlığı, varsayılan ürün başı fiyat, para birimi simgesi, ürün klasörü yolu; mağaza ekleme, adını değiştirme ve silme. Silinen mağazanın paketleri de silinir.
+- **Ayarlar (dişli simgesi):** sayfa başlığı, varsayılan ürün başı fiyat, para birimi simgesi, ürün klasörü yolu, sayfa PIN’i; mağaza ekleme, adını değiştirme ve silme. Silinen mağazanın paketleri de silinir.
 
 ## Ürün görselleri
 

@@ -104,7 +104,7 @@
     return {
       version: 1,
       updatedAt: new Date().toISOString(),
-      settings: { siteTitle: 'Etsy Tracker', defaultUnitPrice: 20, currency: '₺' },
+      settings: { siteTitle: 'Etsy Tracker', defaultUnitPrice: 20, currency: '₺', pin: null },
       stores: [],
       packages: []
     };
@@ -306,6 +306,51 @@
     return Math.round(next) - current;
   }
 
+  /* --- Sayfa PIN'i -------------------------------------------------
+   * PIN düz metin olarak saklanmaz: rastgele tuz + PBKDF2-SHA256 özeti.
+   * Tarayıcıda ve Node'da WebCrypto ile çalışır.
+   */
+  var PIN_ITERATIONS = 150000;
+
+  function bytesToBase64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToBytes(value) {
+    var bin = atob(String(value || ''));
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /** PIN'i tuzlar ve özetler. salt verilmezse yeni tuz üretir. */
+  function hashPin(pin, salt, iterations) {
+    var cryptoObj = typeof crypto !== 'undefined' ? crypto : null;
+    if (!cryptoObj || !cryptoObj.subtle) {
+      return Promise.reject(new Error('PIN için tarayıcının güvenli bağlamı gerekiyor.'));
+    }
+    var iter = Math.max(10000, Math.min(1000000, Number(iterations) || PIN_ITERATIONS));
+    var saltBytes = salt ? base64ToBytes(salt) : cryptoObj.getRandomValues(new Uint8Array(16));
+    var data = new TextEncoder().encode(String(pin));
+    return cryptoObj.subtle.importKey('raw', data, 'PBKDF2', false, ['deriveBits'])
+      .then(function (key) {
+        return cryptoObj.subtle.deriveBits({ name: 'PBKDF2', salt: saltBytes, iterations: iter, hash: 'SHA-256' }, key, 256);
+      })
+      .then(function (bits) {
+        return { salt: bytesToBase64(saltBytes), hash: bytesToBase64(new Uint8Array(bits)), iterations: iter };
+      });
+  }
+
+  /** Girilen PIN, kayıtlı özetle eşleşiyor mu? PIN yoksa her zaman açıktır. */
+  function verifyPin(pin, info) {
+    if (!info || !info.hash) return Promise.resolve(true);
+    return hashPin(pin, info.salt, info.iterations).then(function (result) {
+      return result.hash === info.hash;
+    });
+  }
+
   return {
     TZ: TZ,
     DAY_LABELS: DAY_LABELS,
@@ -334,6 +379,8 @@
     estimateRangeName: estimateRangeName,
     nextRangeStart: nextRangeStart,
     recentNotes: recentNotes,
-    deltaForTodayTotal: deltaForTodayTotal
+    deltaForTodayTotal: deltaForTodayTotal,
+    hashPin: hashPin,
+    verifyPin: verifyPin
   };
 });

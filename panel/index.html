@@ -228,6 +228,22 @@
         </form>
       </section>
 
+      <section class="settings-section" aria-labelledby="settings-privacy-title">
+        <h3 class="settings-section__title" id="settings-privacy-title">Gizlilik</h3>
+        <p class="field-hint" id="pin-status">Arkadaş sayfası şu an PIN istemiyor.</p>
+        <form id="settings-pin-form" class="settings-grid" data-form="settings-pin" novalidate>
+          <div class="field">
+            <label class="field-label" for="set-pin">Sayfa PIN’i</label>
+            <input class="input" id="set-pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" pattern="[0-9]*" placeholder="4–8 haneli sayı">
+            <p class="field-hint">PIN, arkadaş sayfasını açarken sorulur. Aynı tarayıcıda oturum boyunca bir kez girilir.</p>
+          </div>
+          <div class="dialog__actions dialog__actions--inline">
+            <button class="btn btn--primary" type="submit">PIN’i kaydet</button>
+            <button class="btn btn--ghost" type="button" id="pin-remove" data-action="remove-pin" hidden>PIN’i kaldır</button>
+          </div>
+        </form>
+      </section>
+
       <section class="settings-section" aria-labelledby="settings-stores-title">
         <h3 class="settings-section__title" id="settings-stores-title">Mağazalar</h3>
         <p class="field-hint">Her mağazanın kendi paketleri, rafı ve arşivi olur. Silinen mağazanın paketleri de silinir.</p>
