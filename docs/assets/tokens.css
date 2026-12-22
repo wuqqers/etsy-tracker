@@ -1,7 +1,8 @@
 /* Hallmark · v2.0.0 · build: custom · theme: toz-pastel (by request) · idea: "Dört toz renk — pembe, mavi, portakal, sarı — krem-pembe zemin üzerinde yumuşak lekeler gibi dağılır; sayaç, raf ve notlar aynı pastel ışıkta." · vibe: "yumuşak, neşeli, toz pastel" · paper: blush cream · accent: dusty pink · faces: Fraunces + Manrope · modes: light+dark · job: paket ilerlemesini tek bakışta görmek · hero: lamp-medallion */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, ilk turda kontrast ve taşma durumlarını ekran görüntüleriyle doğrulayıp düzelteceğim */
 /* Hallmark · waive 29 · guard: the soft pastel bloom sits only over the progress medallion, encodes the uploaded fraction, and never sits behind body text · reason: the four dusty pastel washes are the requested hero focal point of the toz-pastel theme */
-/* Hallmark · waive 83 · guard: the shelf renders the owner's own product photos, only uploaded ones at full warmth, one tile per product, lazy loaded · reason: the product shelf is the core content the user asked to see lit up as products are uploaded */
+/* Hallmark · waive 26b · guard: the neutral root gate links no app stylesheet and has no aria-disabled markup or controls, so there is no pressed state to style · reason: the root sayfa is a single mesaj with no button, only a paket bağlantı bekleme notu */
+/* Hallmark · waive 83 · guard: the shelf renders the owner's own product photos, only uploaded ones at full warmth, one tile per product, lazy loaded · reason: the product shelf is the core content the user asked to see lit up as products are uploaded; ürün rafı paket ilerleme sayfasının ana içeriği */
 /* Hallmark · nav: wordmark and theme switch only · footer: one quiet line with the real last update time */
 
 @font-face {
