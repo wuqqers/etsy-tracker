@@ -628,6 +628,7 @@
     var target = Math.round(Number(targetEl.value));
     var price = Number(priceEl.value);
     var startedIso = isoFromDateInput(startedEl.value, 12);
+    if (mode === 'new' && startedEl.value === todayKey()) startedIso = nowIso();
 
     if (!name) { showFormError('pkg-error', 'Pakete bir ad ver.'); nameEl.focus(); return; }
     if (!isFinite(start) || start < 1) { showFormError('pkg-error', 'Başlangıç ürünü 1 veya daha büyük olmalı.'); startEl.focus(); return; }
@@ -1047,14 +1048,18 @@
     } else if (action === 'quick-add') {
       var pkg = C.packageById(state, pkgId);
       if (!pkg || pkg.status !== 'active') return;
-      var count = Math.max(1, Math.round(Number(el.getAttribute('data-count')) || 1));
-      var wasComplete = C.derivePackage(pkg).isComplete;
+      var requested = Math.max(1, Math.round(Number(el.getAttribute('data-count')) || 1));
+      var beforeDerived = C.derivePackage(pkg);
+      if (beforeDerived.isComplete) { toast('Bu paket zaten tamamlandı; yeni paket başlatabilirsin.'); return; }
+      var count = Math.min(requested, beforeDerived.remaining);
+      var wasComplete = beforeDerived.isComplete;
       pkg.entries = Array.isArray(pkg.entries) ? pkg.entries : [];
       pkg.entries.push({ id: C.newId('e'), count: count, at: nowIso(), kind: 'upload' });
       var nowComplete = C.derivePackage(pkg).isComplete;
       renderMain();
       updateShare();
       queueSave();
+      if (count < requested) toast('Hedefe kalan ' + count + ' ürün eklendi; paket tamamlandı.');
       if (!wasComplete && nowComplete) openCelebrate(pkg.id);
     } else if (action === 'undo') {
       var upkg = C.packageById(state, pkgId);
@@ -1131,10 +1136,19 @@
       input.focus();
       return;
     }
+    var beforeDerived = C.derivePackage(pkg);
+    var maxToday = beforeDerived.todayCount + beforeDerived.remaining;
+    if (Math.round(value) > maxToday) {
+      toast('Bugünkü toplam en fazla ' + C.formatNumber(maxToday) + ' olabilir; hedefe kalan ürün ' + C.formatNumber(beforeDerived.remaining) + '.', 'error');
+      input.value = String(beforeDerived.todayCount);
+      input.focus();
+      input.select();
+      return;
+    }
     var delta = C.deltaForTodayTotal(pkg, value);
     if (delta === null) { toast('Geçerli bir sayı yaz.', 'error'); return; }
     if (delta === 0) { toast('Bugünkü toplam zaten ' + C.formatNumber(Math.round(value)) + '.'); return; }
-    var wasComplete = C.derivePackage(pkg).isComplete;
+    var wasComplete = beforeDerived.isComplete;
     pkg.entries = Array.isArray(pkg.entries) ? pkg.entries : [];
     pkg.entries.push({ id: C.newId('e'), count: delta, at: nowIso(), kind: 'correction' });
     var nowComplete = C.derivePackage(pkg).isComplete;

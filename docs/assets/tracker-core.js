@@ -233,8 +233,17 @@
     return result;
   }
 
+  /**
+   * wa.me için rakamlar. Yerel yazımı da kabul eder:
+   * "0532 123 45 67" veya "532 123 45 67" → "905321234567".
+   * "0090..." → "90..."; "+90..." zaten rakama dönüşür.
+   */
   function whatsappDigits(number) {
-    return String(number || '').replace(/[^\d]/g, '').replace(/^0+/, '');
+    var raw = String(number || '').replace(/[^\d]/g, '');
+    if (raw.indexOf('00') === 0) raw = raw.slice(2);
+    if (raw.length === 11 && raw.charAt(0) === '0') raw = raw.slice(1);
+    if (raw.length === 10) raw = '90' + raw;
+    return raw.replace(/^0+/, '');
   }
 
   function whatsappLink(number, text) {

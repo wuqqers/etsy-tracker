@@ -48,7 +48,7 @@ function log(...parts) {
 }
 
 function readConfig() {
-  return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+  return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8').replace(/^\uFEFF/, ''));
 }
 
 let config = readConfig();
@@ -64,7 +64,10 @@ const IDLE_MS = process.env.ET_IDLE_MS !== undefined ? Number(process.env.ET_IDL
 function siteDir() { return path.join(ROOT, 'docs', config.slug); }
 function statePath() { return path.join(siteDir(), 'data.json'); }
 function productsDir() { return path.join(siteDir(), 'products'); }
-function liveUrl() { return (config.siteUrl || '').replace(/\/?$/, '/'); }
+function liveUrl() {
+  const url = String(config.siteUrl || '').trim();
+  return url ? url.replace(/\/?$/, '/') : '';
+}
 
 let sharp = null;
 let imageSync = null; // { syncProductImages }
@@ -519,14 +522,26 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://' + HOST + ':' + PORT);
     const pathname = decodeURIComponent(url.pathname);
 
-    if (pathname === '/api/health') {
-      return sendJson(res, 200, { ok: true, app: 'etsy-tracker-panel', pid: process.pid, port: PORT, idleMs: IDLE_MS });
+    // Yalnızca yerel ana bilgisayardan gelen istekleri kabul et.
+    // (DNS rebinding'e karşı tam ana makine adı eşleşmesi; "127.0.0.1.kotu.site" kabul edilmez.)
+    const host = String(req.headers.host || '').toLowerCase();
+    const hostname = host.replace(/:\d+$/, '');
+    if (hostname !== '127.0.0.1' && hostname !== 'localhost') {
+      return sendJson(res, 403, { error: 'Yalnızca yerel erişim.' });
+    }
+    // Tarayıcıdan gelen başka bir site adına yapılan istekleri reddet.
+    const origin = req.headers.origin;
+    if (origin) {
+      let originUrl = null;
+      try { originUrl = new URL(origin); } catch (err) { originUrl = null; }
+      const originLocal = originUrl && (originUrl.hostname === '127.0.0.1' || originUrl.hostname === 'localhost');
+      if (!originLocal || Number(originUrl.port || 80) !== PORT) {
+        return sendJson(res, 403, { error: 'Yalnızca yerel panelden erişim.' });
+      }
     }
 
-    // Yalnızca yerel ana bilgisayardan gelen istekleri kabul et.
-    const host = String(req.headers.host || '');
-    if (!host.startsWith('127.0.0.1') && !host.startsWith('localhost')) {
-      return sendJson(res, 403, { error: 'Yalnızca yerel erişim.' });
+    if (pathname === '/api/health') {
+      return sendJson(res, 200, { ok: true, app: 'etsy-tracker-panel', pid: process.pid, port: PORT, idleMs: IDLE_MS });
     }
 
     if (pathname !== '/api/heartbeat') touch();
