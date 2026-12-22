@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etsy Tracker · Panel</title>
+  <meta name="description" content="Etsy Tracker yerel paneli: paket ilerlemesini, ürün rafını ve arkadaş sayfası yayınını tek ekrandan yönet.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('etsy-tracker-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { /* varsayılan karanlık */ }
+    })();
+  </script>
+  <link rel="preload" href="/shared/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/shared/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/panel.css">
+</head>
+<body class="panel-body">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <div id="panel" hidden>
+    <header class="topbar" id="topbar"></header>
+
+    <div class="shell">
+      <main class="main" id="main" tabindex="-1">
+        <div class="boot" role="status">
+          <p class="boot__title">Panel yükleniyor…</p>
+          <p class="boot__text">Yerel yardımcıya bağlanılıyor.</p>
+        </div>
+      </main>
+
+      <aside class="side" aria-label="Yayın, paylaşım ve ürün görselleri">
+        <section class="side-card" id="publish-card" aria-labelledby="publish-title"></section>
+
+        <section class="side-card" id="share-card" aria-labelledby="share-title">
+          <div class="side-card__head">
+            <h2 class="side-card__title" id="share-title">Paylaş</h2>
+            <span class="chip" id="share-chip">Durumu gönder</span>
+          </div>
+          <p class="side-card__text">Arkadaşına göndereceğin mesaj aşağıda hazır. Numarayı bir kez kaydetmen yeterli.</p>
+
+          <form class="share-number" id="share-number-form" novalidate>
+            <label class="field-label" for="share-number">WhatsApp numaran</label>
+            <div class="share-number__row">
+              <input class="input" id="share-number" name="whatsappNumber" type="tel" inputmode="tel" autocomplete="off" placeholder="90 5xx xxx xx xx" aria-describedby="share-number-hint">
+              <button class="btn btn--secondary btn--sm" type="submit">Kaydet</button>
+            </div>
+            <p class="field-hint" id="share-number-hint">Numara yalnızca bu bilgisayarda, panel klasöründe saklanır; siteye hiçbir zaman gönderilmez.</p>
+          </form>
+
+          <div class="share-preview">
+            <label class="field-label" for="share-message">Gidecek mesaj</label>
+            <textarea class="share-preview__box" id="share-message" rows="5" readonly aria-readonly="true"></textarea>
+          </div>
+
+          <div class="share-actions">
+            <button class="btn btn--wa" id="share-send" type="button">WhatsApp’tan bildir</button>
+            <button class="btn btn--ghost btn--sm" id="share-copy-text" type="button">Mesajı kopyala</button>
+          </div>
+          <p class="field-hint" id="share-note">Paket tamamlandığında ayrıca kutlama ekranından da bildirebilirsin. Bu düğme her zaman burada.</p>
+        </section>
+
+        <section class="side-card" id="images-card" aria-labelledby="images-title"></section>
+      </aside>
+    </div>
+  </div>
+
+  <div class="boot" id="boot-error" role="alert" hidden>
+    <p class="boot__title">Panele bağlanılamadı</p>
+    <p class="boot__text" id="boot-error-text">Yerel yardımcı yanıt vermiyor. Masaüstündeki “Etsy Tracker” kısayolunu yeniden açmayı dene.</p>
+    <button class="btn btn--primary" type="button" id="boot-retry">Tekrar dene</button>
+  </div>
+
+  <!-- Paket dialogu (yeni / düzenle) -->
+  <dialog class="dialog" id="pkg-dialog" aria-labelledby="pkg-dialog-title">
+    <form class="dialog__form" id="pkg-form" data-form="package" novalidate>
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="pkg-dialog-title">Yeni paket başlat</h2>
+        <button class="icon-x" type="button" data-close aria-label="Kapat">×</button>
+      </div>
+      <p class="dialog__text" id="pkg-dialog-hint"></p>
+      <input type="hidden" name="mode" id="pkg-mode" value="new">
+      <input type="hidden" name="pkgId" id="pkg-id">
+
+      <div class="field">
+        <label class="field-label" for="pkg-name">Paket adı</label>
+        <input class="input" id="pkg-name" name="name" type="text" maxlength="80" required autocomplete="off">
+      </div>
+
+      <div class="field-grid field-grid--3">
+        <div class="field">
+          <label class="field-label" for="pkg-start">Başlangıç ürünü</label>
+          <input class="input" id="pkg-start" name="rangeStart" type="number" min="1" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pkg-end">Bitiş ürünü</label>
+          <input class="input" id="pkg-end" name="rangeEnd" type="number" min="1" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pkg-target">Hedef ürün sayısı</label>
+          <input class="input" id="pkg-target" name="target" type="number" min="1" step="1" inputmode="numeric" required>
+        </div>
+      </div>
+
+      <div class="field-grid field-grid--2">
+        <div class="field">
+          <label class="field-label" for="pkg-price">Ürün başı fiyat</label>
+          <div class="input-affix">
+            <input class="input" id="pkg-price" name="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" required>
+            <span class="input-affix__suffix" id="pkg-currency">₺</span>
+          </div>
+          <p class="field-hint">Bu paket için sabitlenir; sonraki fiyat değişiklikleri bu paketi etkilemez.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pkg-started">Başlangıç tarihi</label>
+          <input class="input" id="pkg-started" name="startedAt" type="date" required>
+          <p class="field-hint" id="pkg-started-hint">Tempo hesabı bu tarihten başlar.</p>
+        </div>
+      </div>
+
+      <p class="form-error" id="pkg-error" role="alert" hidden></p>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" data-close>Vazgeç</button>
+        <button class="btn btn--primary" type="submit" id="pkg-submit">Paketi başlat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Arşiv dialogu (manuel kayıt / düzenle) -->
+  <dialog class="dialog" id="archive-dialog" aria-labelledby="archive-dialog-title">
+    <form class="dialog__form" id="archive-form" data-form="archive" novalidate>
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="archive-dialog-title">Manuel arşiv kaydı</h2>
+        <button class="icon-x" type="button" data-close aria-label="Kapat">×</button>
+      </div>
+      <p class="dialog__text" id="archive-dialog-hint"></p>
+      <input type="hidden" name="mode" id="archive-mode" value="new">
+      <input type="hidden" name="pkgId" id="archive-pkg-id">
+
+      <div class="field">
+        <label class="field-label" for="archive-name">Paket adı</label>
+        <input class="input" id="archive-name" name="name" type="text" maxlength="80" required autocomplete="off">
+      </div>
+
+      <div class="field-grid field-grid--3">
+        <div class="field">
+          <label class="field-label" for="archive-uploaded">Yüklenen ürün</label>
+          <input class="input" id="archive-uploaded" name="uploaded" type="number" min="0" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="archive-target">Paketteki ürün sayısı</label>
+          <input class="input" id="archive-target" name="target" type="number" min="0" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="archive-price">Ürün başı fiyat</label>
+          <div class="input-affix">
+            <input class="input" id="archive-price" name="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" required>
+            <span class="input-affix__suffix" id="archive-currency">₺</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-grid field-grid--2">
+        <div class="field">
+          <label class="field-label" for="archive-date">Bitiş tarihi</label>
+          <input class="input" id="archive-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <span class="field-label">Toplam</span>
+          <p class="calc-total" id="archive-total">0 ₺</p>
+          <p class="field-hint" id="archive-total-hint">Yüklenen ürün × ürün başı fiyat.</p>
+        </div>
+      </div>
+
+      <p class="form-error" id="archive-error" role="alert" hidden></p>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" data-close>Vazgeç</button>
+        <button class="btn btn--primary" type="submit" id="archive-submit">Arşive ekle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ayarlar dialogu -->
+  <dialog class="dialog dialog--wide" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog__form">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="settings-title">Ayarlar</h2>
+        <button class="icon-x" type="button" data-close aria-label="Kapat">×</button>
+      </div>
+
+      <section class="settings-section" aria-labelledby="settings-general-title">
+        <h3 class="settings-section__title" id="settings-general-title">Genel</h3>
+        <form id="settings-general-form" class="settings-grid" data-form="settings-general" novalidate>
+          <div class="field">
+            <label class="field-label" for="set-title">Sayfa başlığı</label>
+            <input class="input" id="set-title" name="siteTitle" type="text" maxlength="60" autocomplete="off">
+          </div>
+          <div class="field-grid field-grid--2">
+            <div class="field">
+              <label class="field-label" for="set-price">Varsayılan ürün başı fiyat</label>
+              <input class="input" id="set-price" name="defaultUnitPrice" type="number" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label class="field-label" for="set-currency">Para birimi simgesi</label>
+              <input class="input" id="set-currency" name="currency" type="text" maxlength="4" autocomplete="off">
+            </div>
+          </div>
+          <p class="field-hint">Varsayılan fiyat yalnızca yeni açılan paketlere uygulanır; eski paketler kendi fiyatını korur.</p>
+          <div class="field">
+            <label class="field-label" for="set-productdir">Ürün klasörü</label>
+            <input class="input" id="set-productdir" name="productDir" type="text" autocomplete="off" spellcheck="false">
+            <p class="field-hint">İçinde <code>Ürün 1</code>, <code>Ürün 2</code>… klasörleri olan dizin. Her klasörden <code>1.jpg</code> alınır; diğer klasörler yok sayılır.</p>
+          </div>
+          <div class="dialog__actions dialog__actions--inline">
+            <button class="btn btn--primary" type="submit">Genel ayarları kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-stores-title">
+        <h3 class="settings-section__title" id="settings-stores-title">Mağazalar</h3>
+        <p class="field-hint">Her mağazanın kendi paketleri, rafı ve arşivi olur. Silinen mağazanın paketleri de silinir.</p>
+        <ul class="store-edit-list" id="settings-stores"></ul>
+        <form id="settings-store-add" class="store-add" data-form="store-add" novalidate>
+          <label class="visually-hidden" for="new-store-name">Yeni mağaza adı</label>
+          <input class="input" id="new-store-name" name="name" type="text" maxlength="60" placeholder="Yeni mağaza adı" autocomplete="off">
+          <button class="btn btn--secondary" type="submit">Mağaza ekle</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Kutlama dialogu -->
+  <dialog class="dialog dialog--celebrate" id="celebrate-dialog" aria-labelledby="celebrate-title">
+    <div class="dialog__form celebrate">
+      <div class="celebrate__glow" aria-hidden="true"></div>
+      <h2 class="celebrate__title" id="celebrate-title">Paket tamamlandı</h2>
+      <p class="celebrate__text" id="celebrate-text"></p>
+      <dl class="celebrate__stats" id="celebrate-stats"></dl>
+      <div class="celebrate__actions">
+        <button class="btn btn--wa" type="button" id="celebrate-share">WhatsApp’tan bildir</button>
+        <button class="btn btn--primary" type="button" id="celebrate-new">Yeni paket başlat</button>
+        <button class="btn btn--ghost" type="button" data-close>Şimdi değil</button>
+      </div>
+      <p class="field-hint" id="celebrate-hint"></p>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/shared/tracker-core.js"></script>
+  <script src="/panel.js"></script>
+</body>
+</html>

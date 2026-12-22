@@ -1,0 +1,8 @@
+node_modules/
+panel/config.json
+panel/.cache/
+panel/.browser-profile/
+panel/*.log
+*.tmp
+.DS_Store
+Thumbs.db

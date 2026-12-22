@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etsy Tracker · Paket takibi</title>
+  <meta name="description" content="Etsy Tracker: yüklenen ürün sayısı, paket ilerlemesi, hak ediş ve ürün rafı tek sayfada.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c1410">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('etsy-tracker-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { /* varsayılan karanlık */ }
+    })();
+  </script>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div id="app">
+    <div class="app-message" role="status">
+      <p class="app-message__title">Etsy Tracker</p>
+      <p class="app-message__text">İlerleme yükleniyor…</p>
+    </div>
+  </div>
+  <noscript>
+    <div class="app-message">
+      <p class="app-message__title">Etsy Tracker</p>
+      <p class="app-message__text">İlerlemeyi görmek için tarayıcında JavaScript’i açman gerekiyor.</p>
+    </div>
+  </noscript>
+  <script src="../assets/tracker-core.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

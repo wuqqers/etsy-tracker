@@ -1,0 +1,16 @@
+{
+  "name": "etsy-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Etsy Tracker: yerel panel, otomatik webp ürün rafı ve GitHub Pages arkadaş sayfası.",
+  "main": "panel/server.js",
+  "scripts": {
+    "start": "node panel/server.js",
+    "panel": "node panel/server.js",
+    "sync-images": "node panel/sync-images-cli.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}
