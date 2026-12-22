@@ -6,7 +6,7 @@ Arkadaşının tek bağlantıyla canlı takip edebileceği, senin de kendi bilgi
 - **Depo:** <https://github.com/wuqqers/etsy-tracker> (herkese açık; sayfa yalnızca tahmin edilemeyen bağlantıyla bulunur, ayrıca `noindex` ve `robots.txt` ile arama motorlarına kapalıdır)
 - **Kök sayfa:** <https://wuqqers.github.io/etsy-tracker/> (nötr tanıtım; slug içermez)
 
-> Gizlilik notu: Bağlantıdaki rastgele slug bir şifre değildir, sadece adresin tahmin edilmesini zorlaştırır. Adresi yalnızca görmesini istediğin kişiyle paylaş. İstersen **Ayarlar → Gizlilik** bölümünden sayfa PIN’i koyabilirsin; PIN arkadaş sayfasını açar ama `data.json` dosyasını doğrudan okuyan teknik birini durdurmaz. WhatsApp numaran ve panel ayarların siteye hiçbir zaman gönderilmez.
+> Gizlilik notu: Bağlantıdaki rastgele slug bir şifre değildir, sadece adresin tahmin edilmesini zorlaştırır. Adresi yalnızca görmesini istediğin kişiyle paylaş. İstersen **Ayarlar → Gizlilik** bölümünden sayfa PIN’i koyabilirsin; PIN arkadaş sayfasını açar ama `data.json` dosyasını doğrudan okuyan teknik birini durdurmaz. PIN’in düz hali yalnızca yerel `panel/config.json` içinde tutulur; gönderdiğin WhatsApp mesajına otomatik eklenir, siteye yalnızca özeti gider. WhatsApp numaran ve panel ayarların siteye hiçbir zaman gönderilmez.
 
 ## Günlük kullanım
 
@@ -89,6 +89,7 @@ scripts/seed.js         Açılış verilerini yeniden yazar (dikkat: mevcut duru
   "siteUrl": "https://wuqqers.github.io/etsy-tracker/p-drvxax8p5twifi0b9xg5c8io/",
   "productDir": "C:\\Users\\omere\\Downloads\\duzenli",
   "whatsappNumber": "",
+  "pagePin": "",
   "port": 4780
 }
 ```

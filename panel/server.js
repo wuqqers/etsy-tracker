@@ -480,6 +480,7 @@ function publicConfig() {
     siteUrl: liveUrl(),
     productDir: config.productDir || '',
     whatsappNumber: config.whatsappNumber || '',
+    pagePin: config.pagePin || '',
     port: PORT
   };
 }
@@ -495,6 +496,11 @@ function saveConfigPatch(patch) {
     const dir = String(patch.productDir || '').trim();
     if (dir && !fs.existsSync(dir)) throw new Error('Klasör bulunamadı: ' + dir);
     next.productDir = dir;
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, 'pagePin')) {
+    const pin = String(patch.pagePin || '').replace(/[^\d]/g, '').slice(0, 8);
+    if (pin && !/^\d{4,8}$/.test(pin)) throw new Error('PIN 4–8 haneli bir sayı olmalı.');
+    next.pagePin = pin;
   }
   if (Object.prototype.hasOwnProperty.call(patch, 'siteUrl')) {
     const url = String(patch.siteUrl || '').trim();

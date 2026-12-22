@@ -259,13 +259,14 @@
     var siteUrl = opts.siteUrl || '';
     var storeName = store.name ? store.name + ' ' : '';
     var linkLine = siteUrl ? ' İlerleme: ' + siteUrl : '';
+    var pinLine = opts.pin ? ' Sayfa PIN’i: ' + opts.pin + '.' : '';
     if (opts.kind === 'complete' || d.isComplete) {
       return 'Selam! ' + storeName + pkg.name + ' paketi tamamlandı 🎉 ' +
-        d.target + '/' + d.target + ' ürün yüklendi, toplam ' + formatMoney(d.packageValue, currency) + '.' + linkLine;
+        d.target + '/' + d.target + ' ürün yüklendi, toplam ' + formatMoney(d.packageValue, currency) + '.' + linkLine + pinLine;
     }
     return 'Selam! ' + storeName + pkg.name + ' paketinde ' + d.uploaded + '/' + d.target + ' ürüne ulaştık, ' +
       d.remaining + ' kaldı. Şu ana kadar ' + formatMoney(d.earned, currency) +
-      ' (paket toplamı ' + formatMoney(d.packageValue, currency) + ').' + linkLine;
+      ' (paket toplamı ' + formatMoney(d.packageValue, currency) + ').' + linkLine + pinLine;
   }
 
   function estimateRangeName(start, target) {

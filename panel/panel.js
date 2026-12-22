@@ -488,11 +488,13 @@
   function shareMessageFor(pkg) {
     var store = C.storeById(state, pkg.storeId);
     var d = C.derivePackage(pkg);
+    var pin = state.settings && state.settings.pin ? (config.pagePin || '') : '';
     return C.buildWhatsAppMessage({
       package: pkg,
       store: store,
       state: state,
       siteUrl: config.siteUrl || '',
+      pin: pin,
       kind: d.isComplete ? 'complete' : 'status'
     });
   }
@@ -973,21 +975,31 @@
       return;
     }
     C.hashPin(pin).then(function (info) {
-      state.settings.pin = info;
-      input.value = '';
-      renderSettingsPin();
-      queueSave();
-      toast('PIN kaydedildi; arkadaş sayfası artık PIN soracak.');
+      return api('/api/config', { method: 'PUT', body: JSON.stringify({ pagePin: pin }) }).then(function (data) {
+        config = data.config;
+        state.settings.pin = info;
+        input.value = '';
+        renderSettingsPin();
+        queueSave();
+        updateShare();
+        toast('PIN kaydedildi; arkadaş sayfası PIN soracak, mesaja da ekleniyor.');
+      });
     }).catch(function (err) {
       toast(err && err.message ? err.message : 'PIN kaydedilemedi.', 'error');
     });
   }
 
   function removePin() {
-    state.settings.pin = null;
-    renderSettingsPin();
-    queueSave();
-    toast('PIN kaldırıldı; arkadaş sayfası yeniden açık.');
+    api('/api/config', { method: 'PUT', body: JSON.stringify({ pagePin: '' }) }).then(function (data) {
+      config = data.config;
+      state.settings.pin = null;
+      renderSettingsPin();
+      queueSave();
+      updateShare();
+      toast('PIN kaldırıldı; arkadaş sayfası yeniden açık.');
+    }).catch(function (err) {
+      toast(err && err.message ? err.message : 'PIN kaldırılamadı.', 'error');
+    });
   }
 
   function renameStore(storeId) {
