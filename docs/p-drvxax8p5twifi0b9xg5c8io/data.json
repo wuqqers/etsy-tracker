@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T16:09:21.869Z",
+  "updatedAt": "2026-12-31T15:02:03.172Z",
   "settings": {
     "siteTitle": "Etsy Tracker",
     "defaultUnitPrice": 20,
@@ -85,6 +85,12 @@
           "id": "e-my8wirbc-8387c67e57",
           "count": 5,
           "at": "2026-12-29T16:09:21.864Z",
+          "kind": "upload"
+        },
+        {
+          "id": "e-mybozwd8-3e2f9b770c",
+          "count": 5,
+          "at": "2026-12-31T15:02:03.164Z",
           "kind": "upload"
         }
       ],
